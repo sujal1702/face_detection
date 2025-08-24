@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+
+        {% if error %}
+            <div class="alert alert-danger text-center">{{ error }}</div>
+            <div class="text-center">
+                <a href="{% url 'home' %}" class="btn btn-warning mt-3">Go Back</a>
+            </div>
+
+        {% elif image_url %}
+            <div class="card shadow p-4 rounded">
+                <h2 class="text-center text-success mb-4">Student Details & Prediction</h2>
+
+                <div class="text-center mb-4">
+                    <img src="{{ image_url }}" alt="Student Image" class="img-thumbnail rounded-circle" style="width: 180px; height: 180px; object-fit: cover;">
+                </div>
+
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Name:</strong> {{ name }}</li>
+                    <li class="list-group-item"><strong>Maths:</strong> {{ maths }}</li>
+                    <li class="list-group-item"><strong>Science:</strong> {{ science }}</li>
+                    <li class="list-group-item"><strong>English:</strong> {{ english }}</li>
+                    <li class="list-group-item"><strong>Attendance:</strong> {{ attendance }}</li>
+                    <li class="list-group-item"><strong>Result:</strong> {{ result }}</li>
+                    <li class="list-group-item">
+                        <strong>Predicted Gender:</strong>
+                        <span class="badge {% if gender == 'Male' %}bg-primary{% else %}bg-danger{% endif %}">
+                            {{ gender }}
+                        </span>
+                    </li>
+                </ul>
+
+                <div class="mt-4 text-center">
+                    <a href="{% url 'home' %}" class="btn btn-secondary">Try Another Image</a>
+                </div>
+            </div>
+
+        {% else %}
+            <div class="alert alert-warning text-center">No data available to display.</div>
+        {% endif %}
+
+    </div>
+</body>
+</html>

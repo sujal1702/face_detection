@@ -1,0 +1,30 @@
+@'
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+*.log
+
+# ML / data / models
+*.pkl
+*.joblib
+*.pt
+*.h5
+*.onnx
+datasets/
+data/
+
+# Env vars
+.env
+*.env
+'@ | Set-Content -Encoding utf8 .gitignore
